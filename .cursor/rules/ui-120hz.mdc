@@ -1,0 +1,8 @@
+---
+description: Scoped pointer for Kuttawaala UI components, theme, logo, and 120Hz+ optimizations
+globs: ["src/components/**", "src/app/globals.css"]
+alwaysApply: false
+---
+<!-- context-layer: 2 | verified: 2026-12-09 -->
+
+Read `src/components/AGENTS.md` (and `docs/context/design-and-120hz.md` for deeper detail) before editing UI components or styles.

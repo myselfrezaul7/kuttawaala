@@ -1,0 +1,8 @@
+---
+description: Scoped pointer for Bangladesh vet directory, dogs dataset, and seed scripts
+globs: ["src/data/**", "scripts/seed-*.ts"]
+alwaysApply: false
+---
+<!-- context-layer: 2 | verified: 2026-12-09 -->
+
+Read `src/data/AGENTS.md` (and `docs/context/domain-data.md` for deeper detail) before modifying veterinary records, dogs, resources, or seed scripts.

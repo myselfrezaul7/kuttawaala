@@ -1,0 +1,8 @@
+---
+description: Scoped pointer for Firebase services, validation schemas, and Firestore/Storage rules
+globs: ["src/services/**", "src/lib/**", "firestore.rules", "storage.rules"]
+alwaysApply: false
+---
+<!-- context-layer: 2 | verified: 2026-12-09 -->
+
+Read `src/services/AGENTS.md` (and `docs/context/security-and-firebase.md` for deeper detail) before modifying services, validation, or Firebase security rules.

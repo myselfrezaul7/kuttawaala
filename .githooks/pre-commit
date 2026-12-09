@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -e
+
+staged=$(git diff --cached --name-only)
+if echo "$staged" | grep -Eq '^(AGENTS\.md|CLAUDE\.md|README\.md|package\.json|next\.config\.ts|firestore\.rules|storage\.rules|docs/context/|\.agent/|\.cursor/|\.github/|scripts/verify-context\.mjs|src/app/|src/services/|src/data/)'; then
+  echo "[context-guard] Verifying 5-layer context architecture..."
+  node scripts/verify-context.mjs
+fi

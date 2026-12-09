@@ -1,0 +1,7 @@
+---
+description: Core Turn-1 context pointer for Kuttawaala
+alwaysApply: true
+---
+<!-- context-layer: 1 | verified: 2026-12-09 -->
+
+Read `AGENTS.md` at the repository root first for project identity, commands, invariants, and the progressive-disclosure routing table. Load deeper Layer 2 (`src/*/AGENTS.md`), Layer 3 (`docs/context/`), and Layer 4 (`.agent/skills/`) docs on demand only when relevant.
