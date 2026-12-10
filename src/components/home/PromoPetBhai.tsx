@@ -59,11 +59,11 @@ export function PromoPetBhai() {
                                 href="https://www.petbhai.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 py-3.5 bg-purple-600 hover:bg-purple-500 text-white rounded-xl font-semibold text-sm sm:text-base hover:-translate-y-0.5 transition-all duration-200 shadow-sm"
+                                className="group w-full sm:w-auto justify-center inline-flex items-center gap-2.5 px-6 py-3.5 bg-gradient-to-b from-purple-500 to-purple-600 hover:from-purple-400 hover:to-purple-600 text-white rounded-full font-semibold text-sm sm:text-base hover:-translate-y-0.5 transition-[transform,background-color,box-shadow] duration-150 shadow-[0_6px_18px_-4px_rgba(147,51,234,0.45),inset_0_1px_0_rgba(255,255,255,0.25)] active:scale-[0.98]"
                             >
                                 <ShoppingBag className="w-4 h-4" />
-                                Explore PetBhai Shop
-                                <ArrowRight className="w-4 h-4" />
+                                <span>Explore PetBhai Shop</span>
+                                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                             </a>
                         </motion.div>
                     </div>

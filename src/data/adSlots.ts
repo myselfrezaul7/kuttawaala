@@ -55,7 +55,7 @@ export const AD_SLOTS: Record<AdSlotId, AdSlotConfig> = {
         defaultPlacement: "Homepage Banner",
         badge: "AD SPOT • OPEN",
         headline: "Place your ad here",
-        subline: "Reach 17K+ dog lovers, pet parents & rescuers across Bangladesh.",
+        subline: "Reach 80K+ Facebook followers & 17K+ active group members across Bangladesh.",
         ctaLabel: "Book This Spot",
     },
     "find-vet": {

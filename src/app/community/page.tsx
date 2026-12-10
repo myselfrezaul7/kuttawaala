@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Calendar, Star, ChevronRight, Users, Facebook, FileText } from "lucide-react";
+import { Calendar, Star, ChevronRight, Users, Facebook, FileText, HeartHandshake, ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { resources } from "@/data/resources";
@@ -16,7 +16,7 @@ export default function CommunityPage() {
                     <div className="container mx-auto text-center relative z-10 max-w-3xl">
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-zinc-800 shadow-sm border border-stone-200/80 dark:border-zinc-700 text-primary text-xs font-semibold mb-6">
                             <Users className="w-3.5 h-3.5" />
-                            <span>17,000+ Members Strong</span>
+                            <span>80K+ Followers • 17K+ Group Members</span>
                         </div>
                         <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold font-heading text-foreground mb-5 leading-tight tracking-tight">
                             Kuttawaala Community <span className="text-primary">Hub</span>
@@ -25,16 +25,28 @@ export default function CommunityPage() {
                             Join our pack of dog lovers in Dhaka. From adoption drives to vaccination camps, connect with rescuers and caregivers across Bangladesh.
                         </p>
 
-                        <a
-                            href="https://www.facebook.com/groups/721498465956239"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 bg-[#1877F2] hover:bg-[#166fe5] text-white font-semibold py-3.5 px-7 rounded-xl shadow-sm hover:-translate-y-0.5 transition-all duration-200 group text-sm sm:text-base"
-                        >
-                            <Facebook className="w-4 h-4 fill-current" />
-                            <span>Visit Facebook Community</span>
-                            <ChevronRight className="w-4 h-4 opacity-70 group-hover:translate-x-0.5 transition-transform" />
-                        </a>
+                        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <a
+                                href="https://www.facebook.com/groups/721498465956239"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#1877F2] hover:bg-[#166fe5] text-white font-semibold py-3.5 px-7 rounded-full shadow-[0_6px_18px_-4px_rgba(24,119,242,0.4)] hover:-translate-y-0.5 transition-[transform,background-color,box-shadow] duration-150 group text-sm sm:text-base active:scale-[0.98]"
+                            >
+                                <Facebook className="w-4 h-4 fill-current" />
+                                <span>Visit Facebook Community</span>
+                                <ChevronRight className="w-4 h-4 opacity-80 group-hover:translate-x-0.5 transition-transform" />
+                            </a>
+                            <a
+                                href="https://www.facebook.com/kuttawaalaa/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/90 dark:bg-zinc-900/90 border border-stone-200 dark:border-zinc-700 hover:border-[#1877F2]/50 text-foreground font-semibold py-3.5 px-6 rounded-full shadow-sm hover:-translate-y-0.5 transition-[transform,border-color,box-shadow] duration-150 group text-sm sm:text-base active:scale-[0.98]"
+                            >
+                                <Facebook className="w-4 h-4 text-[#1877F2] fill-current" />
+                                <span>Follow Official Page (80K+)</span>
+                                <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-[#1877F2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                            </a>
+                        </div>
                     </div>
                 </section>
 
@@ -152,8 +164,16 @@ export default function CommunityPage() {
                     <section className="text-center py-6">
                         <p className="text-xl font-bold text-foreground mb-5">Want to join the volunteer pack?</p>
                         <Link href="/volunteer">
-                            <Button className="h-12 px-7 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-base shadow-sm hover:-translate-y-0.5 transition-all">
-                                Become a Volunteer
+                            <Button size="xl" className="group rounded-full pl-5 pr-4 gap-3">
+                                <span className="inline-flex items-center gap-2.5">
+                                    <span className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                                        <HeartHandshake className="w-3.5 h-3.5" />
+                                    </span>
+                                    <span>Become a Volunteer</span>
+                                </span>
+                                <span className="w-7 h-7 rounded-full bg-black/15 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
+                                    <ArrowRight className="w-3.5 h-3.5" />
+                                </span>
                             </Button>
                         </Link>
                     </section>

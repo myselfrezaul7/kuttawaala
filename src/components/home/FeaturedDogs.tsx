@@ -6,7 +6,7 @@ import { PetCard } from "@/components/shared/PetCard";
 import { Dog, dogs as mockDogs } from "@/data/dogs";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ArrowRight, Facebook, Search, HeartHandshake, ExternalLink } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Facebook, Search, HeartHandshake, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
 
 const FB_GROUP_URL = "https://www.facebook.com/groups/721498465956239/";
@@ -59,14 +59,18 @@ export function FeaturedDogs() {
                         rel="noopener noreferrer"
                         className="w-full sm:w-auto"
                     >
-                        <Button className="w-full sm:w-auto justify-center gap-2 bg-[#1877F2] hover:bg-[#1877F2]/90 text-white text-sm sm:text-base font-semibold rounded-2xl px-6 h-12 shadow-sm transition-all hover:-translate-y-0.5">
-                            <Facebook className="w-4 h-4 fill-current" />
-                            <span>Join Adoption Community</span>
+                        <Button size="lg" className="group w-full sm:w-auto justify-between sm:justify-center gap-2.5 bg-[#1877F2] bg-none hover:bg-[#166fe5] border-[#1877F2]/40 text-white text-sm sm:text-base font-semibold rounded-full px-6 shadow-[0_6px_18px_-4px_rgba(24,119,242,0.4)] hover:shadow-[0_10px_22px_-4px_rgba(24,119,242,0.5)]">
+                            <span className="inline-flex items-center gap-2">
+                                <Facebook className="w-4 h-4 fill-current" />
+                                <span>Join Adoption Community</span>
+                            </span>
+                            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </Button>
                     </a>
                     <Link href="/adopt" className="w-full sm:w-auto">
-                        <Button variant="outline" className="w-full sm:w-auto justify-between sm:justify-center gap-2 border-stone-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 text-foreground hover:bg-secondary/50 text-sm sm:text-base font-semibold rounded-2xl px-5 h-12 shadow-sm">
-                            <span>Adoption Hub</span> <ArrowRight className="w-4 h-4 text-primary" />
+                        <Button size="lg" variant="outline" className="group w-full sm:w-auto justify-between sm:justify-center gap-2 text-sm sm:text-base rounded-full px-5">
+                            <span>Adoption Hub</span>
+                            <ArrowRight className="w-4 h-4 text-primary transition-transform duration-200 group-hover:translate-x-0.5" />
                         </Button>
                     </Link>
                 </div>
@@ -142,10 +146,10 @@ export function FeaturedDogs() {
                             rel="noopener noreferrer"
                             className="block"
                         >
-                            <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-xl h-11 text-sm gap-2">
+                            <Button className="group w-full rounded-full h-11 text-sm gap-2">
                                 <Facebook className="w-4 h-4 fill-current" />
                                 <span>Browse Rescues to Adopt</span>
-                                <ExternalLink className="w-3.5 h-3.5" />
+                                <ExternalLink className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                             </Button>
                         </a>
                     </div>
@@ -179,10 +183,10 @@ export function FeaturedDogs() {
                             rel="noopener noreferrer"
                             className="block"
                         >
-                            <Button variant="outline" className="w-full border-stone-200 dark:border-zinc-700 hover:bg-secondary/50 text-foreground font-semibold rounded-xl h-11 text-sm gap-2">
+                            <Button variant="outline" className="group w-full rounded-full h-11 text-sm gap-2">
                                 <Facebook className="w-4 h-4 text-[#1877F2] fill-current" />
                                 <span>Post Rehoming Request</span>
-                                <ExternalLink className="w-3.5 h-3.5" />
+                                <ExternalLink className="w-3.5 h-3.5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                             </Button>
                         </a>
                     </div>
@@ -199,7 +203,7 @@ export function FeaturedDogs() {
                         rel="noopener noreferrer"
                         className="font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0"
                     >
-                        <span>Message Our Official Page</span>
+                        <span>Follow &amp; Message Our Page (80K+ Followers)</span>
                         <ExternalLink className="w-3 h-3" />
                     </a>
                 </div>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Users, AlertCircle } from "lucide-react";
+import { Users, AlertCircle, Heart, HeartHandshake, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RemoteConfigService } from "@/services/RemoteConfigService";
 
@@ -46,18 +46,28 @@ export function Hero() {
                     <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] } } }}>
                         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start pt-2 sm:pt-4 w-full sm:w-auto">
                             <Link href="/adopt" className="w-full sm:w-auto">
-                                <motion.div whileTap={{ scale: 0.98 }} className="w-full">
-                                    <Button size="lg" className="w-full sm:w-auto text-base h-13 sm:h-14 px-8 rounded-2xl shadow-md shadow-primary/15 bg-primary hover:bg-primary/90 transition-all duration-200 hover:-translate-y-0.5 font-semibold">
-                                        Adopt a Dog
-                                    </Button>
-                                </motion.div>
+                                <Button size="xl" className="group w-full sm:w-auto rounded-full pl-5 pr-4 sm:pl-6 sm:pr-5 gap-3 justify-between sm:justify-center">
+                                    <span className="inline-flex items-center gap-2.5">
+                                        <span className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                                            <Heart className="w-3.5 h-3.5 fill-current" />
+                                        </span>
+                                        <span>Adopt a Dog</span>
+                                    </span>
+                                    <span className="w-7 h-7 rounded-full bg-black/15 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
+                                        <ArrowRight className="w-3.5 h-3.5" />
+                                    </span>
+                                </Button>
                             </Link>
                             <Link href="/volunteer" className="w-full sm:w-auto">
-                                <motion.div whileTap={{ scale: 0.98 }} className="w-full">
-                                    <Button size="lg" variant="outline" className="w-full sm:w-auto text-foreground dark:text-stone-200 text-base h-13 sm:h-14 px-8 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm hover:bg-secondary/50 transition-all duration-200 hover:-translate-y-0.5 font-semibold shadow-sm">
-                                        Become a Volunteer
-                                    </Button>
-                                </motion.div>
+                                <Button size="xl" variant="outline" className="group w-full sm:w-auto rounded-full pl-5 pr-4 sm:pl-6 sm:pr-5 gap-3 justify-between sm:justify-center">
+                                    <span className="inline-flex items-center gap-2.5">
+                                        <span className="w-7 h-7 rounded-full bg-amber-500/12 border border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                                            <HeartHandshake className="w-3.5 h-3.5" />
+                                        </span>
+                                        <span>Become a Volunteer</span>
+                                    </span>
+                                    <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                                </Button>
                             </Link>
                         </div>
                     </motion.div>

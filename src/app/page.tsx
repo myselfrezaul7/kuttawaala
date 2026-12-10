@@ -6,7 +6,7 @@ import { PromoPetBhai } from "@/components/home/PromoPetBhai";
 import { SuccessStories } from "@/components/home/SuccessStories";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Sparkles, Heart, Users, Stethoscope, ArrowRight, ShieldAlert, Home as HomeIcon, Cat } from "lucide-react";
+import { Sparkles, Heart, Users, Stethoscope, ArrowRight, ArrowUpRight, ShieldAlert, Home as HomeIcon, Cat, Facebook, HeartHandshake } from "lucide-react";
 import { motion } from "framer-motion";
 import { BeforeAfterSlider } from "@/components/shared/BeforeAfterSlider";
 import { SponsorAdBanner } from "@/components/shared/SponsorAdBanner";
@@ -174,19 +174,29 @@ export default function Home() {
                         </p>
                     </motion.div>
 
-                    <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-6 pb-6 sm:pb-0 sm:grid sm:grid-cols-3 scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
+                    <motion.div
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.15 }}
+                        variants={{
+                            hidden: {},
+                            show: { transition: { staggerChildren: 0.07 } }
+                        }}
+                        className="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-6 pb-6 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0"
+                    >
                         {[
-                            { icon: Users, count: "17K+", label: "Community Members", color: "text-blue-500", bg: "bg-blue-500/10 border-blue-500/20" },
+                            { icon: Facebook, count: "80K+", label: "Facebook Followers", color: "text-[#1877F2]", bg: "bg-[#1877F2]/10 border-[#1877F2]/20" },
+                            { icon: Users, count: "17K+", label: "Group Members", color: "text-amber-600 dark:text-amber-400", bg: "bg-amber-500/10 border-amber-500/20" },
                             { icon: Stethoscope, count: "64", label: "Districts Covered", color: "text-emerald-500", bg: "bg-emerald-500/10 border-emerald-500/20" },
                             { icon: Heart, count: "100%", label: "Free Support", color: "text-rose-500", bg: "bg-rose-500/10 border-rose-500/20" }
                         ].map((stat, index) => (
                             <motion.div 
                                 key={index} 
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1], delay: index * 0.08 }}
-                                viewport={{ once: true, margin: "-50px" }}
-                                className="min-w-[75%] sm:min-w-0 snap-center flex-shrink-0 bg-white/80 dark:bg-zinc-900/70 backdrop-blur-md rounded-2xl md:rounded-3xl p-6 md:p-8 hover:-translate-y-1 transition-all duration-300 border border-stone-200/80 dark:border-zinc-800/80 shadow-sm hover:shadow-md"
+                                variants={{
+                                    hidden: { opacity: 0, y: 18 },
+                                    show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } }
+                                }}
+                                className="min-w-[75%] sm:min-w-0 snap-center flex-shrink-0 bg-white/80 dark:bg-zinc-900/70 backdrop-blur-md rounded-2xl md:rounded-3xl p-6 md:p-8 hover:-translate-y-1 transition-[border-color,box-shadow] duration-200 border border-stone-200/80 dark:border-zinc-800/80 shadow-sm hover:shadow-md"
                             >
                                 <div className={`w-12 h-12 rounded-2xl border ${stat.bg} flex items-center justify-center mx-auto mb-4`}>
                                     <stat.icon className={`w-6 h-6 ${stat.color}`} />
@@ -195,7 +205,7 @@ export default function Home() {
                                 <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{stat.label}</span>
                             </motion.div>
                         ))}
-                    </div>
+                    </motion.div>
                 </div>
             </section>
 
@@ -226,13 +236,27 @@ export default function Home() {
 
                         <div className="flex flex-col sm:flex-row gap-3.5 justify-center items-center">
                             <Link href="/adopt" className="w-full sm:w-auto">
-                                <Button size="lg" className="h-12 md:h-13 px-7 w-full rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-base shadow-sm hover:-translate-y-0.5 transition-all duration-200">
-                                    Adopt a Dog
+                                <Button size="xl" className="group px-5 w-full sm:w-auto rounded-full gap-3 justify-between sm:justify-center">
+                                    <span className="inline-flex items-center gap-2.5">
+                                        <span className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                                            <Heart className="w-3.5 h-3.5 fill-current" />
+                                        </span>
+                                        <span>Adopt a Dog</span>
+                                    </span>
+                                    <span className="w-7 h-7 rounded-full bg-black/15 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
+                                        <ArrowRight className="w-3.5 h-3.5" />
+                                    </span>
                                 </Button>
                             </Link>
                             <Link href="/volunteer" className="w-full sm:w-auto">
-                                <Button size="lg" variant="outline" className="h-12 md:h-13 px-7 w-full rounded-xl border border-stone-200 dark:border-zinc-800 hover:bg-stone-50 dark:hover:bg-zinc-800 text-stone-700 dark:text-stone-200 font-semibold text-base hover:-translate-y-0.5 transition-all duration-200 bg-white dark:bg-zinc-900">
-                                    Become a Volunteer
+                                <Button size="xl" variant="outline" className="group px-5 w-full sm:w-auto rounded-full gap-3 justify-between sm:justify-center">
+                                    <span className="inline-flex items-center gap-2.5">
+                                        <span className="w-7 h-7 rounded-full bg-amber-500/12 border border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                                            <HeartHandshake className="w-3.5 h-3.5" />
+                                        </span>
+                                        <span>Become a Volunteer</span>
+                                    </span>
+                                    <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
                                 </Button>
                             </Link>
                         </div>

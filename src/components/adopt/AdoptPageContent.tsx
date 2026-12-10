@@ -36,7 +36,7 @@ const infoCards = [
     color: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
     title: "Active Rescue Network",
     description:
-      "Join over 17,000 members sharing real-time rescues, foster requests, and adoption stories every day.",
+      "Backed by 80K+ page followers and 17K+ group members sharing real-time rescues, foster requests, and adoption stories daily.",
   },
 ];
 
@@ -110,7 +110,7 @@ export function AdoptPageContent() {
           </h2>
           <p className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
             Kuttawaala is a community platform connecting rescuers, fosters, and adopters.
-            Our active Facebook group with 17,000+ members is where all daily adoptions and rehoming requests happen — see real-time posts, photos, and contact rescuers directly.
+            Backed by 80,000+ Facebook followers and 17,000+ active group members, all daily adoptions and rehoming requests happen directly with rescuers in our group.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
@@ -122,11 +122,11 @@ export function AdoptPageContent() {
             >
               <Button
                 size="lg"
-                className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl shadow-sm px-6 sm:px-8 h-12 sm:h-13 text-sm sm:text-base font-semibold gap-2 transition-all hover:-translate-y-0.5"
+                className="group w-full sm:w-auto rounded-full px-6 sm:px-8 text-sm sm:text-base gap-2"
               >
                 <Facebook className="w-4 h-4 fill-current" />
                 <span>Visit Facebook Group (17K+ Members)</span>
-                <ExternalLink className="w-4 h-4 shrink-0" />
+                <ExternalLink className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Button>
             </a>
             <a
@@ -138,10 +138,11 @@ export function AdoptPageContent() {
               <Button
                 size="lg"
                 variant="outline"
-                className="w-full sm:w-auto border-stone-200 dark:border-zinc-800 hover:bg-stone-50 dark:hover:bg-zinc-800 text-foreground rounded-xl shadow-sm px-6 sm:px-8 h-12 sm:h-13 text-sm sm:text-base font-semibold gap-2 transition-all hover:-translate-y-0.5"
+                className="group w-full sm:w-auto rounded-full px-6 sm:px-8 text-sm sm:text-base gap-2"
               >
-                <span>Message Our Page</span>
-                <ExternalLink className="w-4 h-4 shrink-0" />
+                <Facebook className="w-4 h-4 text-[#1877F2] fill-current" />
+                <span>Follow &amp; Message Page (80K+ Followers)</span>
+                <ExternalLink className="w-4 h-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Button>
             </a>
           </div>
@@ -184,10 +185,10 @@ export function AdoptPageContent() {
               rel="noopener noreferrer"
               className="block"
             >
-              <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-xl h-11 text-sm gap-2">
+              <Button className="group w-full rounded-full h-11 text-sm gap-2">
                 <Facebook className="w-4 h-4 fill-current" />
                 <span>Browse Dogs to Adopt</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Button>
             </a>
           </motion.div>
@@ -227,10 +228,10 @@ export function AdoptPageContent() {
               rel="noopener noreferrer"
               className="block"
             >
-              <Button variant="outline" className="w-full border-stone-200 dark:border-zinc-700 hover:bg-secondary/50 text-foreground font-semibold rounded-xl h-11 text-sm gap-2">
+              <Button variant="outline" className="group w-full rounded-full h-11 text-sm gap-2">
                 <Facebook className="w-4 h-4 text-[#1877F2] fill-current" />
                 <span>Post Rehoming Request</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Button>
             </a>
           </motion.div>
@@ -294,7 +295,7 @@ export function AdoptPageContent() {
               <Button
                 size="lg"
                 variant="outline"
-                className="w-full sm:w-auto border-stone-200 dark:border-zinc-800 hover:bg-stone-50 dark:hover:bg-zinc-800 text-foreground rounded-xl shadow-sm px-6 sm:px-8 h-12 sm:h-13 text-sm sm:text-base font-semibold gap-2 transition-all hover:-translate-y-0.5"
+                className="group w-full sm:w-auto rounded-full px-6 sm:px-8 text-sm sm:text-base gap-2"
               >
                 <Facebook className="w-4 h-4 text-[#1877F2] fill-current" />
                 <span>Join the Facebook Community</span>

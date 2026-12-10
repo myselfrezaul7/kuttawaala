@@ -144,11 +144,17 @@ export function SponsorAdModal({
                 </DialogHeader>
 
                 {/* Mini Reach Strip */}
-                <div className="grid grid-cols-3 gap-2 py-1">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 py-1">
+                    <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-900 border border-stone-200/70 dark:border-zinc-800">
+                        <Facebook className="w-4 h-4 text-[#1877F2] fill-current shrink-0" />
+                        <span className="text-[11px] sm:text-xs font-semibold text-foreground leading-tight">
+                            80K+ FB Followers
+                        </span>
+                    </div>
                     <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-900 border border-stone-200/70 dark:border-zinc-800">
                         <Users className="w-4 h-4 text-primary shrink-0" />
                         <span className="text-[11px] sm:text-xs font-semibold text-foreground leading-tight">
-                            17K+ Dog Lovers
+                            17K+ Group Members
                         </span>
                     </div>
                     <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-900 border border-stone-200/70 dark:border-zinc-800">
@@ -301,7 +307,7 @@ export function SponsorAdModal({
                         <Button
                             type="submit"
                             disabled={isSubmitting}
-                            className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm gap-2 shadow-sm"
+                            className="w-full h-11 rounded-full text-sm gap-2"
                         >
                             <Send className="w-4 h-4" />
                             <span>
