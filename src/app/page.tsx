@@ -9,12 +9,20 @@ import Link from "next/link";
 import { Sparkles, Heart, Users, Stethoscope, ArrowRight, ShieldAlert, Home as HomeIcon, Cat } from "lucide-react";
 import { motion } from "framer-motion";
 import { BeforeAfterSlider } from "@/components/shared/BeforeAfterSlider";
+import { SponsorAdBanner } from "@/components/shared/SponsorAdBanner";
 
 export default function Home() {
 
     return (
         <div className="flex flex-col min-h-screen bg-background">
             <Hero />
+
+            {/* Creative Sponsor Slot */}
+            <section aria-label="Sponsor placement" className="py-4 md:py-6 bg-background cv-auto">
+                <div className="container mx-auto px-4 max-w-5xl">
+                    <SponsorAdBanner slotId="home-featured" variant="ribbon" />
+                </div>
+            </section>
 
             {/* Featured Dogs Section */}
             <section className="py-12 md:py-20 bg-secondary/20 dark:bg-stone-900/20 cv-auto">

@@ -1,4 +1,4 @@
-<!-- context-layer: 2 | verified: 2026-12-09 -->
+<!-- context-layer: 2 | verified: 2026-12-10 -->
 # Scoped Context: Domain Datasets, Translations & Assets (`src/data/`)
 
 Deep reference: `docs/context/domain-data.md`.
@@ -10,6 +10,7 @@ Deep reference: `docs/context/domain-data.md`.
 - `src/data/dogs.ts` — Featured rescue dog profiles + `getAgeCategory` helper
 - `src/data/quiz.ts` — Lifestyle dog-match quiz questions & scoring logic
 - `src/data/resources.ts` — Markdown care guides (`/resources/[slug]`)
+- `src/data/adSlots.ts` — Typed sponsor/ad slot configs (`available` vs `active`) & contact helpers
 - Related helpers: `src/i18n/translations.ts` (`en`/`bn`), `src/utils/imageFallback.ts`
 
 ## Domain Truthfulness Rules

@@ -1,4 +1,4 @@
-<!-- context-layer: 3 | verified: 2026-12-09 -->
+<!-- context-layer: 3 | verified: 2026-12-10 -->
 # Domain Data, Veterinary Directory & Asset Fallbacks Reference
 
 ## Nationwide Veterinary Directory (8 Divisions, 64 Districts)
@@ -20,3 +20,4 @@
 - **Lifestyle Quiz (`src/data/quiz.ts`)**: Powers `/quiz` dog-breed/lifestyle matching.
 - **Bilingual Copy (`src/i18n/translations.ts`)**: Houses `'en'` and `'bn'` UI dictionaries consumed by `LanguageContext`.
 - **Seed Scripts**: `scripts/seed-dogs.ts` and `scripts/seed-vets.ts` seed Firestore using Firebase client config env vars. (`src/utils/seed-data.ts` holds in-app seeding helpers.)
+- **Sponsor & Ad Slots (`src/data/adSlots.ts`)**: Defines `AD_SLOTS` (`"home-featured"`, `"find-vet"`) and `AD_CONTACT` (`kuttawaala@gmail.com`, Facebook Page) consumed by `src/components/shared/SponsorAdBanner.tsx` and `src/components/shared/SponsorAdModal.tsx` (flip `status: "active"` + safe `sponsorUrl` to switch a placeholder into a live sponsor card).

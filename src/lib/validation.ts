@@ -104,3 +104,16 @@ export const ProfileUpdateSchema = z.object({
     phone: z.string().max(50, "Phone number must be 20 characters or less").nullable().optional(),
     favorites: z.array(z.string()).optional(),
 });
+
+export const AdInquirySchema = z.object({
+    brand_name: z.string().min(1, "Brand or clinic name is required").max(150, "Brand name is too long"),
+    contact_name: z.string().min(1, "Your name is required").max(120, "Name is too long"),
+    contact_info: z.string().min(3, "Email or phone/WhatsApp is required").max(180, "Contact info is too long"),
+    placement: z.enum([
+        "Homepage Banner",
+        "Vet Directory Spotlight",
+        "Community Campaign",
+        "Custom Partnership",
+    ]),
+    message: z.string().max(1800, "Message must be 1500 characters or less").optional().default(""),
+});

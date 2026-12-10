@@ -28,6 +28,7 @@ import { VetCard } from "./VetCard";
 import { motion } from "framer-motion";
 import { DataErrorState } from "@/components/shared/DataErrorState";
 import { SkeletonGrid } from "@/components/shared/SkeletonCard";
+import { SponsorAdBanner } from "@/components/shared/SponsorAdBanner";
 
 type QuickCategoryFilter = "all" | "24h" | "private" | "university_ngo" | "government";
 type SortOption = "recommended" | "rating" | "emergency" | "district";
@@ -573,6 +574,11 @@ export function VetFinder() {
                     >
                         <Phone className="w-3.5 h-3.5" /> Dial 16358
                     </a>
+                </div>
+
+                {/* Creative Sponsor Slot for Clinics & Pet Brands */}
+                <div className="mt-4 cv-auto">
+                    <SponsorAdBanner slotId="find-vet" variant="compact" />
                 </div>
 
                 {/* Results Grid / Loading / Error */}
