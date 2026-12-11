@@ -5,7 +5,16 @@ export default function robots(): MetadataRoute.Robots {
         rules: {
             userAgent: "*",
             allow: "/",
-            disallow: ["/private/", "/admin/", "/profile/", "/dashboard/"],
+            disallow: [
+                "/private/",
+                "/admin/",
+                "/profile/",
+                "/dashboard/",
+                "/login",
+                "/signup",
+                "/adoption-form",
+                "/*?*",
+            ],
         },
         sitemap: "https://www.kuttawaala.com/sitemap.xml",
     };

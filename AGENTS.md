@@ -1,4 +1,4 @@
-<!-- context-layer: 1 | verified: 2026-12-09 -->
+<!-- context-layer: 1 | verified: 2026-12-11 -->
 # Kuttawaala — Turn-1 Agent Context
 
 Open community platform (`https://www.kuttawaala.com`) supporting dog rescuers, fosters, and adopters across Bangladesh — **not a direct shelter**.
@@ -16,7 +16,7 @@ Open community platform (`https://www.kuttawaala.com`) supporting dog rescuers, 
 ## Non-Negotiable Invariants
 1. **Design & Logo**: Warm stone/amber palette (`--primary: 32 95% 44%`), IBM Plex Sans (`--font-ibm-plex-sans`), full light/dark support, dual-theme Bengali watermark logo via `src/components/shared/KuttawaalaLogo.tsx`.
 2. **Data Integrity (Vets)**: Zero fake or sequential placeholder phone numbers. Only verified numbers or official DLS national vet helpline `16358` (`usesHelpline: true`).
-3. **Security & Validation**: User mutations must pass `rateLimiter` (`src/lib/rate-limit.ts`), `sanitizeInput`/`isSafeUrl` + Zod (`src/lib/validation.ts`), and admin mutations must call `AuditService.logAdminAction` (`src/services/AuditService.ts`). Never weaken `firestore.rules`, `storage.rules`, or `src/middleware.ts` CSP.
+3. **Security & Validation**: User mutations must pass `rateLimiter` (`src/lib/rate-limit.ts`), `sanitizeInput`/`isSafeUrl` + Zod (`src/lib/validation.ts`), and admin mutations must call `AuditService.logAdminAction` (`src/services/AuditService.ts`). Never weaken `firestore.rules`, `storage.rules`, or `next.config.ts` CSP headers.
 4. **120Hz+ Performance**: Never pair `transition-all` with Framer Motion transforms; keep `glass-btn` off standard buttons (`src/components/ui/button.tsx`); use `.cv-auto`/`.cv-card` + `.hardware-accelerated`; RAF-throttle scroll/drag handlers; keep native display-synced Three.js (`deltaSeconds * 30`).
 5. **Dependencies & Hygiene**: Do not install new npm packages without explicit approval. Never read or copy secrets from `.env.local`.
 6. **Anti-Staleness**: After changing routes, services, collections, UI patterns, or env vars, update only the affected context layer and run `npm run verify:context`.
@@ -25,7 +25,7 @@ Open community platform (`https://www.kuttawaala.com`) supporting dog rescuers, 
 ## Progressive-Disclosure Routing Table (Load On Demand)
 | Area / Task | Layer 2 (Scoped) | Layer 3 (Deep Reference) |
 | :--- | :--- | :--- |
-| App routes, middleware, layouts, SEO, env vars | `src/app/AGENTS.md` | `docs/context/architecture.md` |
+| App routes, Edge headers, layouts, SEO, env vars | `src/app/AGENTS.md` | `docs/context/architecture.md` |
 | UI components, themes, logo, 120Hz perf, 3D | `src/components/AGENTS.md` | `docs/context/design-and-120hz.md` |
 | Firebase, Firestore/Storage rules, auth, CSP | `src/services/AGENTS.md` | `docs/context/security-and-firebase.md` |
 | Vet directory (64 districts), dogs, resources | `src/data/AGENTS.md` | `docs/context/domain-data.md` |

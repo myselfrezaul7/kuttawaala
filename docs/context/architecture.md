@@ -1,4 +1,4 @@
-<!-- context-layer: 3 | verified: 2026-12-09 -->
+<!-- context-layer: 3 | verified: 2026-12-11 -->
 # Architecture & Runtime Reference
 
 ## Framework, Hosting & PWA
@@ -12,7 +12,7 @@ Outer-to-inner wrap inside `<body>`:
 `ThemeProvider` (`next-themes`, `attribute="class"`, `defaultTheme="system"`, `enableSystem`, `disableTransitionOnChange`) → `AuthProvider` (`src/contexts/AuthContext.tsx`) → `FavoritesProvider` (`src/contexts/FavoritesContext.tsx`) → `LanguageProvider` (`src/contexts/LanguageContext.tsx`, `en` / `bn`) → `RemoteConfigProvider` (`src/contexts/RemoteConfigContext.tsx`) → `Header` + `<main><PageTransition>{children}</PageTransition></main>` + `Footer` + `PetBhaiBanner` + `PWAInstallPrompt` + `EmergencyFAB` + `Toaster`.
 
 ## Route & Rendering Map (`src/app/`)
-- **Landing & Adoption**: `/` (`src/app/page.tsx`), `/adopt` (`src/app/adopt/page.tsx`), `/adopt/[id]` (`src/app/adopt/[id]/page.tsx`, ISR `revalidate = 60` + `src/app/adopt/[id]/opengraph-image.tsx`), `/adoption-form` (`src/app/adoption-form/page.tsx`, printable adoption agreement).
+- **Landing & Adoption**: `/` (`src/app/page.tsx`), `/adopt` (`src/app/adopt/page.tsx`), `/adopt/[id]` (`src/app/adopt/[id]/page.tsx`, SSG + ISR `revalidate = 86400` + `src/app/adopt/[id]/opengraph-image.tsx`), `/adoption-form` (`src/app/adoption-form/page.tsx`, printable adoption agreement).
 - **Community & Care**: `/find-vet` (`src/app/find-vet/page.tsx`), `/community` (`src/app/community/page.tsx`), `/report` (`src/app/report/page.tsx`), `/memorial` (`src/app/memorial/page.tsx`), `/resources/[slug]` (`src/app/resources/[slug]/page.tsx`, SSG via `generateStaticParams`; `emergency-vet-list` redirects to `/find-vet`), `/quiz` (`src/app/quiz/page.tsx`), `/faq` (`src/app/faq/page.tsx`), `/volunteer` (`src/app/volunteer/page.tsx`), `/donate` (`src/app/donate/page.tsx`).
 - **Account & Admin**: `/login`, `/signup`, `/dashboard`, `/profile`, and `/admin/*` (`src/app/admin/layout.tsx`, `applications`, `dogs`, `donations`, `memorials`, `reports`, `settings`, `users`, `vets`, `volunteers`).
 - **SEO & Fallbacks**: `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/error.tsx`, `src/app/global-error.tsx`, `src/app/not-found.tsx`.

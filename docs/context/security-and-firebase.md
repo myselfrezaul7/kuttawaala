@@ -1,4 +1,4 @@
-<!-- context-layer: 3 | verified: 2026-12-09 -->
+<!-- context-layer: 3 | verified: 2026-12-11 -->
 # Security, Firebase Rules & Validation Reference
 
 ## Auth, Admin & Rate Limiting
@@ -33,6 +33,6 @@ Every collection outside this table is denied by default (`match /{document=**} 
 | `admin_audit_logs` | Admin | Admin | Admin | Written via `AuditService.logAdminAction` (`src/services/AuditService.ts`) |
 | `audit_logs` | Admin | Admin | Admin | Reserved admin audit log path |
 
-## Storage Rules (`storage.rules`) & HTTP Security (`src/middleware.ts`, `next.config.ts`)
+## Storage Rules (`storage.rules`) & HTTP Security (`next.config.ts`)
 - **Storage**: `avatars/{userId}/*`, `memorial-images/*`, `report-images/*` enforce `image/*` MIME type and `< 5MB`. `cat-images/*`, `dog-images/*`, `vet-images/*` allow public read and admin-only write.
-- **CSP & Headers**: `src/middleware.ts` generates per-request `x-nonce` and enforces strict `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and HSTS (`next.config.ts` sets matching headers and `images.remotePatterns`). External form submissions go to `https://api.web3forms.com` via `src/lib/web3forms.ts`; CAPTCHA uses `src/components/shared/Captcha.tsx`.
+- **CSP & Headers**: `next.config.ts` `headers()` serves strict `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and HSTS at the Vercel Edge CDN (0ms serverless CPU). External form submissions go to `https://api.web3forms.com` via `src/lib/web3forms.ts`; CAPTCHA uses `src/components/shared/Captcha.tsx`.

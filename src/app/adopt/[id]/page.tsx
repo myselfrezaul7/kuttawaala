@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,12 +19,20 @@ type Props = {
     params: Promise<{ id: string }>;
 };
 
-// Revalidate page data every 60 seconds (ISR)
-export const revalidate = 60;
+// Cache static paths for 24h; newly created Firestore dog IDs render on demand via ISR
+export const revalidate = 86400;
+
+export function generateStaticParams() {
+    return dogs.map((dog) => ({ id: dog.id }));
+}
+
+const getDog = cache(async (id: string) => {
+    return (await DogService.getById(id)) || dogs.find((c) => c.id === id) || null;
+});
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { id } = await params;
-    const dog = (await DogService.getById(id)) || dogs.find((c) => c.id === id);
+    const dog = await getDog(id);
 
     if (!dog) {
         return {
@@ -75,7 +84,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DogDetailPage({ params }: Props) {
     const { id } = await params;
-    const dog = (await DogService.getById(id)) || dogs.find((c) => c.id === id);
+    const dog = await getDog(id);
 
     if (!dog) {
         return notFound();

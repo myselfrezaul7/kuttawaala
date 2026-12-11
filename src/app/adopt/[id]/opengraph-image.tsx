@@ -3,6 +3,11 @@ import { DogService } from "@/services/DogService";
 import { dogs } from "@/data/dogs";
 
 export const runtime = "nodejs";
+export const revalidate = 86400;
+
+export function generateStaticParams() {
+    return dogs.map((dog) => ({ id: dog.id }));
+}
 
 export const size = {
     width: 1200,
@@ -148,6 +153,7 @@ export default async function Image({ params }: Props) {
                     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                         <div
                             style={{
+                                display: "flex",
                                 fontSize: 68,
                                 fontWeight: 900,
                                 lineHeight: 1.1,
@@ -159,12 +165,13 @@ export default async function Image({ params }: Props) {
                         </div>
                         <div
                             style={{
+                                display: "flex",
                                 fontSize: 24,
                                 fontWeight: 500,
                                 color: "#d4d4d8",
                             }}
                         >
-                            {breed} • {age}
+                            {`${breed} • ${age}`}
                         </div>
                     </div>
 
@@ -187,7 +194,7 @@ export default async function Image({ params }: Props) {
                                 color: "#a1a1aa",
                             }}
                         >
-                            📍 {location}
+                            {`📍 ${location}`}
                         </div>
                         <div
                             style={{
@@ -242,6 +249,9 @@ export default async function Image({ params }: Props) {
         ),
         {
             ...size,
+            headers: {
+                "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
+            },
         }
     );
 }
